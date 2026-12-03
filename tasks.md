@@ -158,3 +158,4 @@ Se construye en `skill-draft/media-pipeline/` (en `.gitignore`). **Nada se copia
 ### Corrección favicon
 - [x] P14. Regenerar `favicon.ico` y crear `apple-icon.png` con el logo HB; revisar visualmente.
 - [x] P15. QA: `next build`, comprobar `/favicon.ico` y `/apple-icon.png` en local; commit, push y verificar en producción.
+- [x] P16. Regenerar `favicon.ico`, `icon.png` y `apple-icon.png` desde `hb-logo-cliente.png` (petición del usuario); revisión visual, build, commit y verificación en producción.

@@ -564,3 +564,4 @@ Correo con el dominio (MX/SPF/DKIM), formulario de contacto, cambios de diseño,
 - Añadir `src/app/apple-icon.png` (180×180, logo sobre blanco con margen) para iOS.
 - Se genera con un script puntual de `sharp` fuera del repo; no se añaden dependencias ni código.
 - Aceptación: `/favicon.ico` y `/apple-icon.png` responden 200 en producción y muestran el logo HB; ningún icono con el triángulo.
+- **Ajuste a petición del usuario:** el favicon se genera desde `public/brand/hb-logo-cliente.png` (logo principal, no el icono "HB"). Cuadrado blanco de esquinas redondeadas (el logo es casi negro y se perdería en pestañas oscuras); 16/32/48 px usan solo la parte superior (grúa, sol y "H.B.") por legibilidad; 256 px, `icon.png` (512) y `apple-icon.png` (180) llevan el logo completo.

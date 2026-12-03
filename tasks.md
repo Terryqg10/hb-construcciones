@@ -144,12 +144,12 @@ Se construye en `skill-draft/media-pipeline/` (en `.gitignore`). **Nada se copia
 - [x] P5. JSON-LD: `url` e `image` absolutas.
 - [x] P6. Imagen Open Graph 1200×630 (`src/app/opengraph-image.png`), revisada visualmente.
 - [x] P7. QA local: `tsc`, `eslint`, búsqueda de `any`/`@ts-ignore`, `next build`, y comprobar `/sitemap.xml`, `/robots.txt` y las etiquetas del `<head>`.
-- [ ] P8. Commit y push a `master`.
+- [x] P8. Commit y push a `master`.
 
 ### Despliegue (guiado, lo haces tú en los paneles)
-- [ ] P9. Importar el repo en Vercel y desplegar; revisar la URL `.vercel.app` en móvil y escritorio.
-- [ ] P10. Añadir dominio y `www` en Vercel; crear los registros en Cloudflare (nube gris); SSL *Full*.
-- [ ] P11. Verificar HTTPS, redirección `www` → principal y vista previa del enlace en WhatsApp.
+- [x] P9. Importar el repo en Vercel y desplegar; revisar la URL `.vercel.app` en móvil y escritorio.
+- [x] P10. Añadir dominio y `www` en Vercel; crear los registros en Cloudflare (nube gris); SSL *Full*.
+- [x] P11. Verificar HTTPS, redirección `www` → principal y vista previa del enlace en WhatsApp.
 
 ### Después
 - [ ] P12. Search Console (TXT + sitemap), Google Business Profile, bio de TikTok.

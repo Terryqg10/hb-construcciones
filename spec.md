@@ -557,3 +557,10 @@ Correo con el dominio (MX/SPF/DKIM), formulario de contacto, cambios de diseño,
 - En local: `/sitemap.xml` y `/robots.txt` responden con el dominio correcto; el HTML de `/` contiene `canonical`, `og:image` absoluto y JSON-LD con `url`.
 - En producción: `https://hbconstruccionesmadrid.com` carga con HTTPS válido y `www` redirige al principal.
 - Todos los enlaces y botones existentes siguen igual (logo → `/`, modales con cierre).
+
+## 7.D Corrección — Favicon (hallazgo posterior)
+`src/app/favicon.ico` seguía siendo el triángulo por defecto de la plantilla de Next/Vercel; los navegadores lo piden antes que `icon.png`, así que la pestaña no mostraba el logo.
+- Regenerar `src/app/favicon.ico` (16, 32, 48 y 256 px, PNG incrustado) a partir de `src/app/icon.png`, recortando los márgenes vacíos para que el "HB" se lea a 16 px.
+- Añadir `src/app/apple-icon.png` (180×180, logo sobre blanco con margen) para iOS.
+- Se genera con un script puntual de `sharp` fuera del repo; no se añaden dependencias ni código.
+- Aceptación: `/favicon.ico` y `/apple-icon.png` responden 200 en producción y muestran el logo HB; ningún icono con el triángulo.

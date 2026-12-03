@@ -154,3 +154,7 @@ Se construye en `skill-draft/media-pipeline/` (en `.gitignore`). **Nada se copia
 ### Después
 - [ ] P12. Search Console (TXT + sitemap), Google Business Profile, bio de TikTok.
 - [ ] P13. Decidir si se regenera el QR con el dominio nuevo.
+
+### Corrección favicon
+- [x] P14. Regenerar `favicon.ico` y crear `apple-icon.png` con el logo HB; revisar visualmente.
+- [x] P15. QA: `next build`, comprobar `/favicon.ico` y `/apple-icon.png` en local; commit, push y verificar en producción.

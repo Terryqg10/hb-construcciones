@@ -511,3 +511,49 @@ Tareas S0–S11 de `tasks.md`, **una a una, con tu visto bueno entre ellas**. El
 
 ## Fuera de alcance
 Modificar los scripts de HB para usar la versión genérica, cambiar componentes de la web, procesado de audio, generación de imágenes con IA, publicar la skill fuera de `~/.claude`.
+
+
+---
+
+# Parte 7 — Publicación con dominio propio (`hbconstruccionesmadrid.com`)
+
+## Propósito
+Publicar la landing en Vercel con el dominio `hbconstruccionesmadrid.com` (registrado en Cloudflare, DNS en Cloudflare) y dejar el SEO técnico listo: URL canónica, sitemap, robots y vista previa al compartir.
+
+## Decisiones
+- **D1. Hosting:** Vercel (el proyecto usa `next/image` con optimizador y `@vercel/analytics`; un export estático los rompería).
+- **D2. Dominio principal:** `https://hbconstruccionesmadrid.com` (sin `www`). `www` redirige al principal (308) desde Vercel.
+- **D3. Fuente única de la URL:** `siteConfig.siteUrl` en `src/lib/site-config.ts`. Ningún otro archivo escribe el dominio a mano.
+- **D4. Sin variables de entorno ni cambios de `next.config.ts`.**
+
+## 7.A Cambios de código (todos Server, sin interactividad)
+
+| Archivo | Cambio |
+|---|---|
+| `src/lib/site-config.ts` | Añadir `siteUrl: string` a la interfaz y al objeto. |
+| `src/app/layout.tsx` | `metadataBase: new URL(siteConfig.siteUrl)`, `alternates.canonical: "/"`, `openGraph` (tipo `website`, `locale: "es_ES"`, título, descripción, `siteName`, `url`) y `twitter` (`summary_large_image`). |
+| `src/app/aviso-legal/page.tsx`, `src/app/politica-privacidad/page.tsx` | `alternates.canonical` propio (`/aviso-legal`, `/politica-privacidad`). |
+| `src/app/sitemap.ts` (nuevo) | Tipado con `MetadataRoute.Sitemap`; 3 URLs (`/`, `/aviso-legal`, `/politica-privacidad`). |
+| `src/app/robots.ts` (nuevo) | Tipado con `MetadataRoute.Robots`; permite todo y apunta al sitemap. |
+| `src/components/seo/LocalBusinessJsonLd.tsx` | Añadir `url` y convertir `image` a URL absoluta con `siteConfig.siteUrl`. |
+| `src/app/opengraph-image.png` (nuevo, estático) | Imagen 1200×630 generada a partir del hero y el logo (script puntual con `sharp`, no se añade al proyecto). |
+
+## 7.B Despliegue y dominio (acciones en paneles, guiadas)
+1. Importar el repo en Vercel y desplegar (rama `master` = producción).
+2. En Vercel → Domains añadir `hbconstruccionesmadrid.com` (principal) y `www.` (redirección).
+3. En Cloudflare → DNS crear los registros que indique Vercel, **siempre en "Solo DNS" (nube gris)**. SSL/TLS en *Full*.
+4. Esperar a que Vercel marque ambos dominios como válidos y emita HTTPS.
+
+## 7.C Después de publicar
+- Google Search Console: verificar propiedad (registro TXT en Cloudflare) y enviar `/sitemap.xml`.
+- Ficha de Google Business Profile y bio de TikTok con la nueva URL.
+- QR de marca: comprobar a qué URL apunta y, si hace falta, regenerarlo con el dominio nuevo (decisión tuya; no se toca sin confirmar).
+
+## Fuera de alcance
+Correo con el dominio (MX/SPF/DKIM), formulario de contacto, cambios de diseño, `i18n`.
+
+## Criterios de aceptación
+- `npm run build`, `tsc --noEmit` y `eslint` sin errores; sin `any` ni `@ts-ignore`.
+- En local: `/sitemap.xml` y `/robots.txt` responden con el dominio correcto; el HTML de `/` contiene `canonical`, `og:image` absoluto y JSON-LD con `url`.
+- En producción: `https://hbconstruccionesmadrid.com` carga con HTTPS válido y `www` redirige al principal.
+- Todos los enlaces y botones existentes siguen igual (logo → `/`, modales con cierre).

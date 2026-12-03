@@ -4,6 +4,7 @@ import { LegalLayout } from "@/components/layout/LegalLayout";
 export const metadata: Metadata = {
   title: "Aviso Legal | HB Construcciones",
   description: "Información legal sobre el titular y las condiciones de uso de este sitio web.",
+  alternates: { canonical: "/aviso-legal" },
 };
 
 export default function AvisoLegalPage() {

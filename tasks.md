@@ -132,3 +132,25 @@ Se construye en `skill-draft/media-pipeline/` (en `.gitignore`). **Nada se copia
 - [ ] S9. `SKILL.md` (< 500 líneas): descripción para carga automática, inspección inicial con aprobación, flujo, reglas, adaptación de rutas.
 - [ ] S10. Revisión conjunta del borrador completo y, **solo con tu aprobación explícita**, copia a `~/.claude/skills/media-pipeline/`.
 - [ ] S11. Verificación final: frontmatter válido, `SKILL.md` < 500 líneas, la skill aparece en una sesión nueva, HB intacto; borrar `skill-draft/` y su entrada de `.gitignore` con tu confirmación; commit de `spec.md` y `tasks.md`.
+
+
+## Parte 7 — Publicación con dominio `hbconstruccionesmadrid.com` (cada bloque espera tu visto bueno)
+
+### Código
+- [x] P1. `siteConfig.siteUrl` (interfaz + valor) en `src/lib/site-config.ts`.
+- [x] P2. `layout.tsx`: `metadataBase`, `canonical`, `openGraph`, `twitter`.
+- [x] P3. Canonical propio en `aviso-legal` y `politica-privacidad`.
+- [x] P4. `src/app/sitemap.ts` y `src/app/robots.ts`.
+- [x] P5. JSON-LD: `url` e `image` absolutas.
+- [x] P6. Imagen Open Graph 1200×630 (`src/app/opengraph-image.png`), revisada visualmente.
+- [x] P7. QA local: `tsc`, `eslint`, búsqueda de `any`/`@ts-ignore`, `next build`, y comprobar `/sitemap.xml`, `/robots.txt` y las etiquetas del `<head>`.
+- [ ] P8. Commit y push a `master`.
+
+### Despliegue (guiado, lo haces tú en los paneles)
+- [ ] P9. Importar el repo en Vercel y desplegar; revisar la URL `.vercel.app` en móvil y escritorio.
+- [ ] P10. Añadir dominio y `www` en Vercel; crear los registros en Cloudflare (nube gris); SSL *Full*.
+- [ ] P11. Verificar HTTPS, redirección `www` → principal y vista previa del enlace en WhatsApp.
+
+### Después
+- [ ] P12. Search Console (TXT + sitemap), Google Business Profile, bio de TikTok.
+- [ ] P13. Decidir si se regenera el QR con el dominio nuevo.

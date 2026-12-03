@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Política de Privacidad | HB Construcciones",
   description: "Cómo tratamos los datos personales de quienes usan este sitio web.",
+  alternates: { canonical: "/politica-privacidad" },
 };
 
 export default function PoliticaPrivacidadPage() {

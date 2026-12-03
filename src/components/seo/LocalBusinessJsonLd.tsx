@@ -7,7 +7,8 @@ export function LocalBusinessJsonLd() {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     name: siteConfig.brandName,
-    image: "/brand/hb-icon.png",
+    url: siteConfig.siteUrl,
+    image: `${siteConfig.siteUrl}/brand/hb-icon.png`,
     telephone: siteConfig.phoneNumber,
     address: {
       "@type": "PostalAddress",

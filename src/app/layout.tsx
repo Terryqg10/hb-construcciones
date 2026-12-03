@@ -4,6 +4,7 @@ import { WhatsAppFab } from "@/components/ui/WhatsAppFab";
 import { MobileContactBar } from "@/components/ui/MobileContactBar";
 import { LocalBusinessJsonLd } from "@/components/seo/LocalBusinessJsonLd";
 import { Analytics } from "@vercel/analytics/next";
+import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,10 +17,28 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "HB Construcciones | Reformas Integrales y Piscinas";
+const description =
+  "Expertos en reformas integrales y construcción de piscinas. Contáctanos por WhatsApp y recibe tu presupuesto.";
+
 export const metadata: Metadata = {
-  title: "HB Construcciones | Reformas Integrales y Piscinas",
-  description:
-    "Expertos en reformas integrales y construcción de piscinas. Contáctanos por WhatsApp y recibe tu presupuesto.",
+  metadataBase: new URL(siteConfig.siteUrl),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    siteName: siteConfig.brandName,
+    url: "/",
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

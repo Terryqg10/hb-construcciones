@@ -1,4 +1,5 @@
 interface SiteConfig {
+  readonly siteUrl: string;
   readonly brandName: string;
   readonly phoneNumber: string;
   readonly phoneHref: string;
@@ -12,6 +13,7 @@ const whatsappNumber = "34641087374";
 const whatsappMessage = "Hola, quiero consultar por una reforma / construcción de piscina.";
 
 export const siteConfig: SiteConfig = {
+  siteUrl: "https://hbconstruccionesmadrid.com",
   brandName: "HB CONSTRUCCIONES",
   phoneNumber: "+34 641 08 73 74",
   phoneHref: "tel:+34641087374",
